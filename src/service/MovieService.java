@@ -165,13 +165,42 @@ public class MovieService {
     }
 
     public void getMoviesByGenre(String input) {
+
+        boolean moviesFound = false;
+
         System.out.println("Movies in genre " + input + ": ");
 
         input = input.trim().toLowerCase();
 
         for (Movie movie : movies.values()) {
             if (movie.getGenre().trim().toLowerCase().equals(input)) {
+                moviesFound = true;
                 System.out.println("- " + movie.getTitle() + " | " + movie.getReleaseYear() + " | " + movie.getRating() + " | " + movie.getDuration());
+            }
+        }
+
+        if (!moviesFound) {
+            System.out.println("No movies found!!");
+        }
+    }
+
+    public void getMoviesByDirectorName(String name) {
+        name = name.toLowerCase().trim();
+
+        int directorId = -1;
+        for (Director director : directors.values()) {
+            if (director.getName().trim().toLowerCase().contains(name)) {
+                directorId = director.getDirectorId();
+            }
+        }
+
+        if (directorId == -1) {
+            System.out.println("No director found!!");
+        } else {
+            for (Movie movie : movies.values()) {
+                if (movie.getDirectorId() == directorId) {
+                    System.out.println("- " + movie.getTitle() + " | " + movie.getReleaseYear() + " | " + movie.getRating() + " | " + movie.getGenre() + " | " + movie.getDuration());
+                }
             }
         }
     }
