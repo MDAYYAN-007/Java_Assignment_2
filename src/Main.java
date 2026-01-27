@@ -17,6 +17,7 @@ public class Main {
             System.out.println("\nChoose an option from below:");
             System.out.println("1. Get Movie By ID or Title");
             System.out.println("2. Get Top 10 rated Movies");
+            System.out.println("3. Get Movies By Genre");
             System.out.println("3. Exit Program");
             System.out.println("Enter what you want to do: ");
 
@@ -33,6 +34,11 @@ public class Main {
                     service.getTopTenRatedMovies();
                     break;
                 case 3:
+                    System.out.println("\nEnter genre to get movies");
+                    String inp2= sc.nextLine();
+                    service.getMoviesByGenre(inp2);
+                    break;
+                case 4:
                     isTrue = false;
             }
         }

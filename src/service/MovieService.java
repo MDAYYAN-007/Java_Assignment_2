@@ -103,66 +103,76 @@ public class MovieService {
             System.out.println("\nMovie Found!!");
             System.out.println("Title: " + movie.getTitle());
             System.out.println("Release Year: " + movie.getReleaseYear());
-            System.out.println("Genre: "+movie.getGenre());
-            System.out.println("Rating: "+movie.getRating());
-            System.out.println("Duration: "+movie.getDuration());
+            System.out.println("Genre: " + movie.getGenre());
+            System.out.println("Rating: " + movie.getRating());
+            System.out.println("Duration: " + movie.getDuration());
 
             Director director = null;
-            for(Director d : directors.values()){
-                if(d.getDirectorId()==movie.getDirectorId()){
+            for (Director d : directors.values()) {
+                if (d.getDirectorId() == movie.getDirectorId()) {
                     director = d;
                 }
             }
 
-            if(director==null){
+            if (director == null) {
                 System.out.println("\nDirector Data Noe Found!!");
-            }else{
+            } else {
                 System.out.println("\nDirector");
                 System.out.println("Name: " + director.getName());
-                System.out.println("Date Of Birth: "+ director.getDateOfBirth());
-                System.out.println("Nationality: "+director.getNationality());
+                System.out.println("Date Of Birth: " + director.getDateOfBirth());
+                System.out.println("Nationality: " + director.getNationality());
             }
 
             boolean actorsFound = false;
 
             System.out.println("\nActors");
-            for(int actorId:movie.getActorIds()){
+            for (int actorId : movie.getActorIds()) {
                 Actor actor = null;
-                if (actors.containsKey(actorId)){
-                    actorsFound=true;
-                    actor=actors.get(actorId);
-                    System.out.println("Name: "+actor.getName()+ " | Date Of Birth: "+actor.getDateOfBirth()+" | Nationality: "+actor.getNationality());
+                if (actors.containsKey(actorId)) {
+                    actorsFound = true;
+                    actor = actors.get(actorId);
+                    System.out.println("Name: " + actor.getName() + " | Date Of Birth: " + actor.getDateOfBirth() + " | Nationality: " + actor.getNationality());
                 }
             }
 
-            if(!actorsFound){
+            if (!actorsFound) {
                 System.out.println("No Actors Found!!");
             }
 
         }
     }
 
-    public void getTopTenRatedMovies(){
+    public void getTopTenRatedMovies() {
 
-        if (movies.isEmpty()){
+        if (movies.isEmpty()) {
             System.out.println("No Movies Found!!");
         }
 
         ArrayList<Movie> movieList = new ArrayList<>(movies.values());
-        movieList.sort((m1,m2)->(Double.compare(m2.getRating(), m1.getRating())));
+        movieList.sort((m1, m2) -> (Double.compare(m2.getRating(), m1.getRating())));
 
-        int limit = 10>movies.size()? movies.size(): 10;
+        int limit = 10 > movies.size() ? movies.size() : 10;
 
-        for(int i = 0; i<limit;i++){
+        for (int i = 0; i < limit; i++) {
             Movie movie = movieList.get(i);
-            System.out.println("\nMovie "+(i+1));
+            System.out.println("\nMovie " + (i + 1));
             System.out.println("Title: " + movie.getTitle());
             System.out.println("Release Year: " + movie.getReleaseYear());
-            System.out.println("Genre: "+movie.getGenre());
-            System.out.println("Rating: "+movie.getRating());
-            System.out.println("Duration: "+movie.getDuration());
+            System.out.println("Genre: " + movie.getGenre());
+            System.out.println("Rating: " + movie.getRating());
+            System.out.println("Duration: " + movie.getDuration());
         }
+    }
 
+    public void getMoviesByGenre(String input) {
+        System.out.println("Movies in genre " + input + ": ");
 
+        input = input.trim().toLowerCase();
+
+        for (Movie movie : movies.values()) {
+            if (movie.getGenre().trim().toLowerCase().equals(input)) {
+                System.out.println("- " + movie.getTitle() + " | " + movie.getReleaseYear() + " | " + movie.getRating() + " | " + movie.getDuration());
+            }
+        }
     }
 }
