@@ -1,12 +1,35 @@
 import service.MovieService;
 
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-
         MovieService service = new MovieService();
         service.loadAllData();
 
+        Scanner sc = new Scanner(System.in);
+
         // Checking if Data is Loaded
         service.printDataLoaded();
+        boolean isTrue = true;
+
+        while (isTrue) {
+            System.out.println("1. Get Movie By ID or Title");
+            System.out.println("2. Exit Program");
+            System.out.println("Enter what you want to do: ");
+
+            int input = sc.nextInt();
+            sc.nextLine();
+
+            switch (input) {
+                case 1:
+                    System.out.print("Enter movie ID or title: ");
+                    String inp = sc.nextLine();
+                    service.getMovieInfo(inp);
+                    break;
+                case 2:
+                    isTrue = false;
+            }
+        }
     }
 }
