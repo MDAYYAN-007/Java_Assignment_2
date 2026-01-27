@@ -98,9 +98,9 @@ public class MovieService {
         }
 
         if (movie == null) {
-            System.out.println("Movie Not Found!");
+            System.out.println("\nMovie Not Found!");
         } else {
-            System.out.println("Movie Found!!");
+            System.out.println("\nMovie Found!!");
             System.out.println("Title: " + movie.getTitle());
             System.out.println("Release Year: " + movie.getReleaseYear());
             System.out.println("Genre: "+movie.getGenre());
@@ -115,9 +115,9 @@ public class MovieService {
             }
 
             if(director==null){
-                System.out.println("Director Data Noe Found!!");
+                System.out.println("\nDirector Data Noe Found!!");
             }else{
-                System.out.println("/nDirector");
+                System.out.println("\nDirector");
                 System.out.println("Name: " + director.getName());
                 System.out.println("Date Of Birth: "+ director.getDateOfBirth());
                 System.out.println("Nationality: "+director.getNationality());
@@ -125,7 +125,7 @@ public class MovieService {
 
             boolean actorsFound = false;
 
-            System.out.println("Actors");
+            System.out.println("\nActors");
             for(int actorId:movie.getActorIds()){
                 Actor actor = null;
                 if (actors.containsKey(actorId)){
@@ -140,5 +140,29 @@ public class MovieService {
             }
 
         }
+    }
+
+    public void getTopTenRatedMovies(){
+
+        if (movies.isEmpty()){
+            System.out.println("No Movies Found!!");
+        }
+
+        ArrayList<Movie> movieList = new ArrayList<>(movies.values());
+        movieList.sort((m1,m2)->(Double.compare(m2.getRating(), m1.getRating())));
+
+        int limit = 10>movies.size()? movies.size(): 10;
+
+        for(int i = 0; i<limit;i++){
+            Movie movie = movieList.get(i);
+            System.out.println("\nMovie "+(i+1));
+            System.out.println("Title: " + movie.getTitle());
+            System.out.println("Release Year: " + movie.getReleaseYear());
+            System.out.println("Genre: "+movie.getGenre());
+            System.out.println("Rating: "+movie.getRating());
+            System.out.println("Duration: "+movie.getDuration());
+        }
+
+
     }
 }
