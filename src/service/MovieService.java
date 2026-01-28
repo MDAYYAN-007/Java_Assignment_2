@@ -221,4 +221,31 @@ public class MovieService {
             System.out.println("No movies found in th year " + year + ".");
         }
     }
+
+    public void getMoviesByReleaseYearRange(String range){
+        String[] years = range.trim().split("-",2);
+        int start = Integer.parseInt(years[0].trim());
+        int end = Integer.parseInt((years)[1].trim());
+
+        if(start>end){
+            int temp = start;
+            start = end;
+            end = temp;
+        }
+
+        for (int i = start; i <= end; i++) {
+            boolean foundMovies = false;
+
+            System.out.println("\nMovies in the year " + i + ": ");
+            for (Movie movie : movies.values()) {
+                if (movie.getReleaseYear() == i) {
+                    foundMovies = true;
+                    System.out.println("- " + movie.getTitle() + " | " + movie.getRating() + " | " + movie.getGenre() + " | " + movie.getDuration());
+                }
+            }
+            if (!foundMovies) {
+                System.out.println("No movies found in th year " + i + ".");
+            }
+        }
+    }
 }

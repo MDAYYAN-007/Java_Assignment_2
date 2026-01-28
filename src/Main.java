@@ -20,7 +20,8 @@ public class Main {
             System.out.println("3. Get Movies By Genre");
             System.out.println("4. Get Movies By Director Name");
             System.out.println("5. Get movies By Release Year");
-            System.out.println("6. Exit Program");
+            System.out.println("6. Get Movies By Year Range");
+            System.out.println("7. Exit Program");
             System.out.println("Enter what you want to do: ");
 
             int input = sc.nextInt();
@@ -51,6 +52,11 @@ public class Main {
                     service.getMoviesByReleaseYear(Integer.parseInt(inp4));
                     break;
                 case 6:
+                    System.out.println("\nEnter a range in format (YYYY - YYYY) to get movies in that range");
+                    String inp5 = sc.nextLine();
+                    service.getMoviesByReleaseYearRange(inp5);
+                    break;
+                case 7:
                     isTrue = false;
             }
         }
