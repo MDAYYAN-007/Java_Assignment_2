@@ -4,6 +4,7 @@ import model.*;
 import util.CSVReaderUtil;
 
 import java.time.LocalDate;
+import java.time.Period;
 import java.util.*;
 
 public class MovieService {
@@ -345,11 +346,50 @@ public class MovieService {
         System.out.println("\nActor(s) with highest number movies(" + maxMovies + "):");
         while (maxMovies == actorsList.get(i).getValue()) {
             Actor currentActor = actors.get(actorsList.get(i).getKey());
-            System.out.println("\nActor ID: "+currentActor.getActorId());
+            System.out.println("\nActor ID: " + currentActor.getActorId());
             System.out.println("Name: " + currentActor.getName());
             System.out.println("Nationality: " + currentActor.getNationality());
             System.out.println("Date Of Birth: " + currentActor.getDateOfBirth());
             i++;
+        }
+    }
+
+    public void getYoungestActorAndMovies() {
+
+        LocalDate referenceDate = LocalDate.of(2025, 2, 10);
+        Actor youngestActor = null;
+
+        for (Actor actor : actors.values()) {
+            if (youngestActor == null ||
+                    actor.getDateOfBirth().isAfter(youngestActor.getDateOfBirth())) {
+                youngestActor = actor;
+            }
+        }
+
+        int age = Period.between(
+                youngestActor.getDateOfBirth(), referenceDate).getYears();
+
+        System.out.println("\nYoungest Actor as of 10-02-2025:");
+        System.out.println("Name: " + youngestActor.getName());
+        System.out.println("Date Of Birth: " + youngestActor.getDateOfBirth());
+        System.out.println("Nationality: " + youngestActor.getNationality());
+        System.out.println("Age: " + age);
+
+        System.out.println("\nMovies acted in:");
+
+        boolean movieFound = false;
+        for (Movie movie : movies.values()) {
+            if (movie.getActorIds().contains(youngestActor.getActorId())) {
+                movieFound = true;
+                System.out.println("- " + movie.getTitle()
+                        + " | Year: " + movie.getReleaseYear()
+                        + " | Genre: " + movie.getGenre()
+                        + " | Rating: " + movie.getRating());
+            }
+        }
+
+        if (!movieFound) {
+            System.out.println("No movies found for this actor.");
         }
     }
 }
