@@ -19,7 +19,8 @@ public class Main {
             System.out.println("2. Get Top 10 rated Movies");
             System.out.println("3. Get Movies By Genre");
             System.out.println("4. Get Movies By Director Name");
-            System.out.println("5. Exit Program");
+            System.out.println("5. Get movies By Release Year");
+            System.out.println("6. Exit Program");
             System.out.println("Enter what you want to do: ");
 
             int input = sc.nextInt();
@@ -45,6 +46,11 @@ public class Main {
                     service.getMoviesByDirectorName(inp3);
                     break;
                 case 5:
+                    System.out.println("\nEnter a year to get movies in that year");
+                    String inp4 = sc.nextLine();
+                    service.getMoviesByReleaseYear(Integer.parseInt(inp4));
+                    break;
+                case 6:
                     isTrue = false;
             }
         }

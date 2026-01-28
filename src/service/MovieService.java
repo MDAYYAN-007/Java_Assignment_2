@@ -191,17 +191,34 @@ public class MovieService {
         for (Director director : directors.values()) {
             if (director.getName().trim().toLowerCase().contains(name)) {
                 directorId = director.getDirectorId();
+                name = director.getName();
             }
         }
 
         if (directorId == -1) {
             System.out.println("No director found!!");
         } else {
+            System.out.println("Movies directed by " + name + " are:");
             for (Movie movie : movies.values()) {
                 if (movie.getDirectorId() == directorId) {
                     System.out.println("- " + movie.getTitle() + " | " + movie.getReleaseYear() + " | " + movie.getRating() + " | " + movie.getGenre() + " | " + movie.getDuration());
                 }
             }
+        }
+    }
+
+    public void getMoviesByReleaseYear(int year) {
+        boolean foundMovies = false;
+
+        System.out.println("Movies in the year " + year + ": ");
+        for (Movie movie : movies.values()) {
+            if (movie.getReleaseYear() == year) {
+                foundMovies = true;
+                System.out.println("- " + movie.getTitle() + " | " + movie.getRating() + " | " + movie.getGenre() + " | " + movie.getDuration());
+            }
+        }
+        if (!foundMovies) {
+            System.out.println("No movies found in th year " + year + ".");
         }
     }
 }
