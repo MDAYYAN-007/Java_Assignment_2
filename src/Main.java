@@ -119,6 +119,9 @@ public class Main {
                     service.sortMoviesByYearAndDisplay15();
                     break;
                 case 11:
+                    service.getDirectorsWithMostMovies();
+                    break;
+                case 12:
                     isTrue = false;
                     System.out.println("Exiting program...");
                     break;

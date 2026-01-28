@@ -297,4 +297,34 @@ public class MovieService {
             System.out.println("Duration: " + movie.getDuration());
         }
     }
+
+    public void getDirectorsWithMostMovies() {
+        Map<Integer, Integer> dirMap = new HashMap<>();
+        for (Movie movie : movies.values()) {
+            dirMap.compute(movie.getDirectorId(), (k, v) -> (v == null) ? 1 : v + 1);
+        }
+
+        List<Map.Entry<Integer, Integer>> listOfDirectors = new ArrayList<>(dirMap.entrySet());
+
+        listOfDirectors.sort((d1, d2) -> Integer.compare(d2.getValue(), d1.getValue()));
+
+        int limit = Math.min(5, listOfDirectors.size());
+
+        System.out.println("\nTop 5 Directors are:");
+        for (int i = 0; i < limit; i++) {
+            int currentDirId = listOfDirectors.get(i).getKey();
+            Director currentDirector = directors.get(currentDirId);
+
+            System.out.println("\nDirector " + (i + 1));
+            System.out.println("Director ID:" + listOfDirectors.get(i).getKey());
+
+            if (currentDirector == null) continue;
+
+            System.out.println("Name: " + currentDirector.getName());
+            System.out.println("Nationality: " + currentDirector.getNationality());
+            System.out.println("Date Of Birth: " + currentDirector.getDateOfBirth());
+            System.out.println("Number Of Movies: " + listOfDirectors.get(i).getValue());
+
+        }
+    }
 }
