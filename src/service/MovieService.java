@@ -36,6 +36,7 @@ public class MovieService {
         }
     }
 
+    // Loading Directors Dataset
     private void loadDirectors() {
         for (String[] row : CSVReaderUtil.readCSV("data/directors_large.csv")) {
             int id = Integer.parseInt(row[0]);
@@ -77,6 +78,7 @@ public class MovieService {
         }
     }
 
+    // Simple function to check the load of datasets
     public void printDataLoaded() {
         System.out.println("\nData loaded successfully");
         System.out.println("Movies count: " + movies.size());
@@ -84,9 +86,12 @@ public class MovieService {
         System.out.println("Directors count: " + directors.size());
     }
 
+    // Feature 1
+    // Getting movie information from id or title
     public void getMovieInfo(String input) {
         Movie movie = null;
 
+        // Handling id and title separately
         if (input.matches("\\d+")) {
             movie = movies.get(Integer.parseInt(input));
         } else {
@@ -98,6 +103,7 @@ public class MovieService {
             }
         }
 
+        // Printing movie data if movie is present
         if (movie == null) {
             System.out.println("\nMovie Not Found!");
         } else {
@@ -143,17 +149,23 @@ public class MovieService {
         }
     }
 
+    // Feature 2
+    // This function gets top 10 movies by rating
     public void getTopTenRatedMovies() {
 
+        // Printing a message of there are no movies in dataset
         if (movies.isEmpty()) {
-            System.out.println("No Movies Found!!");
+            System.out.println("No movies available.");
+            return;
         }
 
+        // Moving the movies to a list so that we can sort
         ArrayList<Movie> movieList = new ArrayList<>(movies.values());
         movieList.sort((m1, m2) -> (Double.compare(m2.getRating(), m1.getRating())));
 
-        int limit = 10 > movies.size() ? movies.size() : 10;
+        int limit = Math.min(10, movies.size());
 
+        // Printing the top 10 movies data
         for (int i = 0; i < limit; i++) {
             Movie movie = movieList.get(i);
             System.out.println("\nMovie " + (i + 1));
@@ -163,9 +175,19 @@ public class MovieService {
             System.out.println("Rating: " + movie.getRating());
             System.out.println("Duration: " + movie.getDuration());
         }
+
+
     }
 
+    // Feature 3
+    // This function prints all the movies matching the input genre
     public void getMoviesByGenre(String input) {
+
+        // Printing a message of there are no movies in dataset
+        if (movies.isEmpty()) {
+            System.out.println("No movies available.");
+            return;
+        }
 
         boolean moviesFound = false;
 
@@ -173,6 +195,7 @@ public class MovieService {
 
         input = input.trim().toLowerCase();
 
+        // Iterating through the movies and printing the movies matching the data
         for (Movie movie : movies.values()) {
             if (movie.getGenre().trim().toLowerCase().equals(input)) {
                 moviesFound = true;
@@ -185,55 +208,155 @@ public class MovieService {
         }
     }
 
+    // Feature 4
+// This function returns all the movies of the particular director by taking name as input
     public void getMoviesByDirectorName(String name) {
+
+        // Printing a message of there are no movies in dataset
+        if (movies.isEmpty()) {
+            System.out.println("No movies available.");
+            return;
+        }
+
+        if (name == null || name.trim().isEmpty()) {
+            System.out.println("Director name cannot be empty.");
+            return;
+        }
+
         name = name.toLowerCase().trim();
 
-        int directorId = -1;
+        List<Director> matchedDirectors = new ArrayList<>();
+
+        // Checking if the director exits and getting id
         for (Director director : directors.values()) {
             if (director.getName().trim().toLowerCase().contains(name)) {
-                directorId = director.getDirectorId();
-                name = director.getName();
+                matchedDirectors.add(director);
             }
         }
 
-        if (directorId == -1) {
+        // Printing a message if no directors are found
+        if (matchedDirectors.isEmpty()) {
             System.out.println("No director found!!");
-        } else {
-            System.out.println("Movies directed by " + name + " are:");
+            return;
+        }
+
+        // Printing the movies of the director if present
+        for (Director director : matchedDirectors) {
+
+            boolean moviesFound = false;
+            System.out.println("\nMovies directed by " + director.getName() + " are:");
+
             for (Movie movie : movies.values()) {
-                if (movie.getDirectorId() == directorId) {
-                    System.out.println("- " + movie.getTitle() + " | " + movie.getReleaseYear() + " | " + movie.getRating() + " | " + movie.getGenre() + " | " + movie.getDuration());
+                if (movie.getDirectorId() == director.getDirectorId()) {
+                    moviesFound = true;
+                    System.out.println("- " + movie.getTitle() + " | "
+                            + movie.getReleaseYear() + " | "
+                            + movie.getRating() + " | "
+                            + movie.getGenre() + " | "
+                            + movie.getDuration());
                 }
+            }
+
+            // Printing a message if no movies are found for that director
+            if (!moviesFound) {
+                System.out.println("No Movies Found!!");
             }
         }
     }
 
-    public void getMoviesByReleaseYear(int year) {
+    // Feature 5
+    // This function prints movies matching the input year
+    public void getMoviesByReleaseYear(String input) {
+
+        // Printing a message of there are no movies in dataset
+        if (movies.isEmpty()) {
+            System.out.println("No movies available.");
+            return;
+        }
+
+        // Checking if the input is empty
+        if (input == null || input.trim().isEmpty()) {
+            System.out.println("Year cannot be empty.");
+            return;
+        }
+
+        // Safe parsing the input to integer
+        int year;
+        try {
+            year = Integer.parseInt(input.trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid year format. Please enter a valid number.");
+            return;
+        }
+
         boolean foundMovies = false;
 
+        // Printing the movies matching the year
         System.out.println("Movies in the year " + year + ": ");
         for (Movie movie : movies.values()) {
             if (movie.getReleaseYear() == year) {
                 foundMovies = true;
-                System.out.println("- " + movie.getTitle() + " | " + movie.getRating() + " | " + movie.getGenre() + " | " + movie.getDuration());
+                System.out.println("- " + movie.getTitle()
+                        + " | " + movie.getRating()
+                        + " | " + movie.getGenre()
+                        + " | " + movie.getDuration());
             }
         }
+
+        // Printing a message if no movies are found
         if (!foundMovies) {
-            System.out.println("No movies found in th year " + year + ".");
+            System.out.println("No movies found in the year " + year + ".");
         }
     }
 
+    // Feature 6
+    // This function prints movies in the input years range
     public void getMoviesByReleaseYearRange(String range) {
-        String[] years = range.trim().split("-", 2);
-        int start = Integer.parseInt(years[0].trim());
-        int end = Integer.parseInt((years)[1].trim());
 
+        // Printing a message of there are no movies in dataset
+        if (movies.isEmpty()) {
+            System.out.println("No movies available.");
+            return;
+        }
+
+        // CHecking if input is null
+        if (range == null || range.trim().isEmpty()) {
+            System.out.println("Year range cannot be empty.");
+            return;
+        }
+
+        // Checking if input does not contain '-'
+        if (!range.contains("-")) {
+            System.out.println("Invalid range format. Please use format like 2010-2020.");
+            return;
+        }
+
+        // Spliting the range into years
+        String[] years = range.trim().split("-", 2);
+
+        if (years.length < 2 || years[0].trim().isEmpty() || years[1].trim().isEmpty()) {
+            System.out.println("Invalid range format. Please use format like 2010-2020.");
+            return;
+        }
+
+        // Safe parsing the years
+        int start, end;
+        try {
+            start = Integer.parseInt(years[0].trim());
+            end = Integer.parseInt(years[1].trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid year value. Please enter numeric years only.");
+            return;
+        }
+
+        // Swapping if necessary
         if (start > end) {
             int temp = start;
             start = end;
             end = temp;
         }
 
+        // Searching for movies year-by-year and printing them
         for (int i = start; i <= end; i++) {
             boolean foundMovies = false;
 
@@ -241,7 +364,10 @@ public class MovieService {
             for (Movie movie : movies.values()) {
                 if (movie.getReleaseYear() == i) {
                     foundMovies = true;
-                    System.out.println("- " + movie.getTitle() + " | " + movie.getRating() + " | " + movie.getGenre() + " | " + movie.getDuration());
+                    System.out.println("- " + movie.getTitle()
+                            + " | " + movie.getRating()
+                            + " | " + movie.getGenre()
+                            + " | " + movie.getDuration());
                 }
             }
             if (!foundMovies) {
@@ -250,124 +376,350 @@ public class MovieService {
         }
     }
 
-    public void addNewMovie(String title, int releaseYear, String genre, double rating, int duration, int directorId, List<Integer> actorIds) {
+    // Feature 7
+    // This function adds a new movie by taking the input from user to the in-memory of the code
+    public void addNewMovie(String title, String releaseYear, String genre, String rating, String duration, String directorId, String actorInput) {
+
+        // Checking if title is empty
+        if (title == null || title.trim().isEmpty()) {
+            System.out.println("Movie title cannot be empty.");
+            return;
+        }
+
+        // Checking if genre is empty
+        if (genre == null || genre.trim().isEmpty()) {
+            System.out.println("Movie genre cannot be empty.");
+            return;
+        }
+
+        // Safe parsing of release year
+        int year;
+        try {
+            year = Integer.parseInt(releaseYear.trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid release year.");
+            return;
+        }
+
+        // Safe parsing of rating
+        double movieRating;
+        try {
+            movieRating = Double.parseDouble(rating.trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid rating value.");
+            return;
+        }
+
+        // Validating movie rating
+        if (movieRating < 0 || movieRating > 10) {
+            System.out.println("Rating must be between 0 and 10.");
+            return;
+        }
+
+        // Safe parsing movie duration
+        int movieDuration;
+        try {
+            movieDuration = Integer.parseInt(duration.trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid duration value.");
+            return;
+        }
+
+        // Safe parsing director Id
+        int dirId;
+        try {
+            dirId = Integer.parseInt(directorId.trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid director ID.");
+            return;
+        }
+
+        // Checking if actors list is empty
+        if (actorInput == null || actorInput.trim().isEmpty()) {
+            System.out.println("Actor list cannot be empty.");
+            return;
+        }
+
+        // Adding actors as an array by safe parsing
+        List<Integer> actorIds = new ArrayList<>();
+        try {
+            for (String id : actorInput.split(",")) {
+                int actorId = Integer.parseInt(id.trim());
+                if (!actors.containsKey(actorId)) {
+                    System.out.println("Actor ID not found: " + actorId);
+                    return;
+                }
+                actorIds.add(actorId);
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid actor ID format.");
+            return;
+        }
+
         int id = movies.size();
-        movies.put(id, new Movie(id, title, releaseYear, genre, rating, duration, directorId, actorIds));
+
+        movies.put(id, new Movie(id, title.trim(), year, genre.trim(), movieRating, movieDuration, dirId, actorIds));
+
         System.out.println("\nMovie Added Successfully with id " + id + "!!");
     }
 
-    public void updateMovieRating(int id, double rating) {
-        boolean movieFound = false;
 
-        for (Movie movie : movies.values()) {
-            if (id == movie.getMovieId()) {
-                movieFound = true;
-                movie.updaterating(rating);
-                System.out.println("Rating of " + movie.getTitle() + " with id " + movie.getMovieId() + " is updated!!");
-            }
+    // Feature 8
+    // This function updates rating of an existing movie by taking movie id and new rating as input
+    public void updateMovieRating(String movieIdInput, String ratingInput) {
+
+        // Checking id movie dataset is empty
+        if (movies.isEmpty()) {
+            System.out.println("No movies available.");
+            return;
         }
 
-        if (!movieFound) {
-            System.out.println("\nMovie not found for the given id!!");
+        // Safe parsing movieId
+        int movieId;
+        try {
+            movieId = Integer.parseInt(movieIdInput.trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid movie ID.");
+            return;
         }
+
+        // Checking if movie exists
+        Movie movie = movies.get(movieId);
+        if (movie == null) {
+            System.out.println("Movie not found for the given ID.");
+            return;
+        }
+
+        // Safe parsing new rating
+        double newRating;
+        try {
+            newRating = Double.parseDouble(ratingInput.trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid rating value.");
+            return;
+        }
+
+        // Validating new rating
+        if (newRating < 0 || newRating > 10) {
+            System.out.println("Rating must be between 0 and 10.");
+            return;
+        }
+
+        // Calling function to update rating
+        movie.updaterating(newRating);
+
+        System.out.println("Rating updated successfully!");
+        System.out.println("Movie: " + movie.getTitle());
+        System.out.println("New Rating: " + movie.getRating());
     }
 
-    public void deleteAMovie(int id) {
-        if (movies.containsKey(id)) {
-            movies.remove(id);
-            System.out.println("Movie deleted successfully!!");
+
+    // Feature 9
+    // This function deletes the movie from in-memory data by taking movie id as input from user
+    public void deleteAMovie(String movieIdInput) {
+
+        // Checking if movie Id is empty
+        if (movies.isEmpty()) {
+            System.out.println("No movies available.");
+            return;
+        }
+
+        // Safe parsing of movie Id
+        int movieId;
+        try {
+            movieId = Integer.parseInt(movieIdInput.trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid movie ID.");
+            return;
+        }
+
+        // removing movie and printing data
+        Movie removedMovie = movies.remove(movieId);
+
+        if (removedMovie == null) {
+            System.out.println("Movie not found for the given ID.");
         } else {
-            System.out.println("Movie not found for the given id!!");
+            System.out.println("Movie deleted successfully!");
+            System.out.println("Deleted Movie: " + removedMovie.getTitle());
         }
     }
 
+
+    // Feature 10
+    // Sort and display 15 movies by release year
     public void sortMoviesByYearAndDisplay15() {
-        ArrayList<Movie> movieArrayList = new ArrayList<>(movies.values());
 
-        movieArrayList.sort((m1, m2) -> Integer.compare(m1.getReleaseYear(), m2.getReleaseYear()));
+        // Checking if movies dataset is empty
+        if (movies.isEmpty()) {
+            System.out.println("No movies available.");
+            return;
+        }
 
-        int limit = 15 > movies.size() ? movies.size() : 15;
+        List<Movie> movieList = new ArrayList<>(movies.values());
+
+        // Sorting movies by release year
+        movieList.sort((m1, m2) -> Integer.compare(m1.getReleaseYear(), m2.getReleaseYear()));
+
+        int limit = Math.min(15, movieList.size());
+
+        System.out.println("\nMovies sorted by release year:");
 
         for (int i = 0; i < limit; i++) {
-            Movie movie = movieArrayList.get(i);
-            System.out.println("\nMovie " + (i + 1));
-            System.out.println("Title: " + movie.getTitle());
-            System.out.println("Release Year: " + movie.getReleaseYear());
-            System.out.println("Genre: " + movie.getGenre());
-            System.out.println("Rating: " + movie.getRating());
-            System.out.println("Duration: " + movie.getDuration());
+            Movie movie = movieList.get(i);
+            System.out.println(
+                    (i + 1) + ". " + movie.getTitle()
+                            + " | Year: " + movie.getReleaseYear()
+                            + " | Genre: " + movie.getGenre()
+                            + " | Rating: " + movie.getRating()
+                            + " | Duration: " + movie.getDuration()
+            );
         }
     }
 
+
+    // Feature 11
+    // This function prints top 5 directors with most movies
     public void getDirectorsWithMostMovies() {
-        Map<Integer, Integer> dirMap = new HashMap<>();
-        for (Movie movie : movies.values()) {
-            dirMap.compute(movie.getDirectorId(), (k, v) -> (v == null) ? 1 : v + 1);
+
+        // Checking if movies dataset is empty
+        if (movies.isEmpty()) {
+            System.out.println("No movies available.");
+            return;
         }
 
-        List<Map.Entry<Integer, Integer>> listOfDirectors = new ArrayList<>(dirMap.entrySet());
+        // Checking if the directors dataset is empty
+        if (directors.isEmpty()) {
+            System.out.println("No directors available.");
+            return;
+        }
 
-        listOfDirectors.sort((d1, d2) -> Integer.compare(d2.getValue(), d1.getValue()));
 
-        int limit = Math.min(5, listOfDirectors.size());
+        Map<Integer, Integer> directorMovieCount = new HashMap<>();
 
-        System.out.println("\nTop 5 Directors are:");
+        // Count movies per director
+        for (Movie movie : movies.values()) {
+            directorMovieCount.compute(movie.getDirectorId(), (k, v) -> (v == null) ? 1 : v + 1);
+        }
+
+        if (directorMovieCount.isEmpty()) {
+            System.out.println("No director data found.");
+            return;
+        }
+
+        List<Map.Entry<Integer, Integer>> directorList = new ArrayList<>(directorMovieCount.entrySet());
+
+        // Sort by number of movies (descending)
+        directorList.sort((a, b) -> b.getValue() - a.getValue());
+
+        int limit = Math.min(5, directorList.size());
+
+        System.out.println("\nTop " + limit + " Directors with Most Movies:");
+
         for (int i = 0; i < limit; i++) {
-            int currentDirId = listOfDirectors.get(i).getKey();
-            Director currentDirector = directors.get(currentDirId);
+            int directorId = directorList.get(i).getKey();
+            int movieCount = directorList.get(i).getValue();
+
+            Director director = directors.get(directorId);
+            if (director == null) continue;
 
             System.out.println("\nDirector " + (i + 1));
-            System.out.println("Director ID:" + listOfDirectors.get(i).getKey());
-
-            if (currentDirector == null) continue;
-
-            System.out.println("Name: " + currentDirector.getName());
-            System.out.println("Nationality: " + currentDirector.getNationality());
-            System.out.println("Date Of Birth: " + currentDirector.getDateOfBirth());
-            System.out.println("Number Of Movies: " + listOfDirectors.get(i).getValue());
+            System.out.println("Name: " + director.getName());
+            System.out.println("Nationality: " + director.getNationality());
+            System.out.println("Date Of Birth: " + director.getDateOfBirth());
+            System.out.println("Number of Movies: " + movieCount);
         }
     }
 
+    // Feature 12
+    // Getting the actor or actors with most movies
     public void getTopActorByMostMovies() {
+
+        // Checking if dataset is empty
+        if (movies.isEmpty()) {
+            System.out.println("No movies available.");
+            return;
+        }
+
+        // Checking if actors dataset is empty
+        if (actors.isEmpty()) {
+            System.out.println("No actors available.");
+            return;
+        }
+
+        // Map to store actor id and their movie count
         Map<Integer, Integer> actorsMap = new HashMap<>();
+
         for (Movie movie : movies.values()) {
             for (int id : movie.getActorIds()) {
-                actorsMap.compute(id, (k, v) -> (v == null) ? 1 : v + 1);
+                actorsMap.put(id, actorsMap.getOrDefault(id, 0) + 1);
             }
         }
 
+        if (actorsMap.isEmpty()) {
+            System.out.println("No actor data found.");
+            return;
+        }
+
+        // List to sort actors based on their movies
         ArrayList<Map.Entry<Integer, Integer>> actorsList = new ArrayList<>(actorsMap.entrySet());
 
-        actorsList.sort((a1, a2) -> Integer.compare(a2.getValue(), a1.getValue()));
+        actorsList.sort((a1, a2) -> a2.getValue() - a1.getValue());
 
-        int maxMovies = actorsList.getFirst().getValue();
+        int maxMovies = actorsList.get(0).getValue();
         int i = 0;
 
-        System.out.println("\nActor(s) with highest number movies(" + maxMovies + "):");
-        while (maxMovies == actorsList.get(i).getValue()) {
+        System.out.println("\nActor(s) with highest number of movies (" + maxMovies + "):");
+
+        while (i < actorsList.size() && actorsList.get(i).getValue() == maxMovies) {
             Actor currentActor = actors.get(actorsList.get(i).getKey());
-            System.out.println("\nActor ID: " + currentActor.getActorId());
-            System.out.println("Name: " + currentActor.getName());
-            System.out.println("Nationality: " + currentActor.getNationality());
-            System.out.println("Date Of Birth: " + currentActor.getDateOfBirth());
+
+            if (currentActor != null) {
+                System.out.println("\nActor ID: " + currentActor.getActorId());
+                System.out.println("Name: " + currentActor.getName());
+                System.out.println("Nationality: " + currentActor.getNationality());
+                System.out.println("Date Of Birth: " + currentActor.getDateOfBirth());
+            }
+
             i++;
         }
     }
 
+    // Feature 13
+    // This function returns the youngest actor as of 10-02-2026
     public void getYoungestActorAndMovies() {
 
+        // Checking if movies dataset is empty
+        if (actors.isEmpty()) {
+            System.out.println("No actors available.");
+            return;
+        }
+
+        // Checking if actors dataset is empty
+        if (movies.isEmpty()) {
+            System.out.println("No movies available.");
+            return;
+        }
+
+        // Getting the youngest actor
         LocalDate referenceDate = LocalDate.of(2025, 2, 10);
         Actor youngestActor = null;
 
         for (Actor actor : actors.values()) {
+            if (actor.getDateOfBirth() == null) continue;
+
             if (youngestActor == null ||
                     actor.getDateOfBirth().isAfter(youngestActor.getDateOfBirth())) {
                 youngestActor = actor;
             }
         }
 
-        int age = Period.between(
-                youngestActor.getDateOfBirth(), referenceDate).getYears();
+        if (youngestActor == null) {
+            System.out.println("Could not determine youngest actor.");
+            return;
+        }
+
+        // Printing the youngest actor data
+        int age = Period.between(youngestActor.getDateOfBirth(), referenceDate).getYears();
 
         System.out.println("\nYoungest Actor as of 10-02-2025:");
         System.out.println("Name: " + youngestActor.getName());
@@ -378,6 +730,7 @@ public class MovieService {
         System.out.println("\nMovies acted in:");
 
         boolean movieFound = false;
+
         for (Movie movie : movies.values()) {
             if (movie.getActorIds().contains(youngestActor.getActorId())) {
                 movieFound = true;

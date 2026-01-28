@@ -11,9 +11,9 @@ public class Main {
 
         // Checking if Data is Loaded
         service.printDataLoaded();
-        boolean isTrue = true;
+        boolean isRunning = true;
 
-        while (isTrue) {
+        while (isRunning) {
             System.out.println("\nChoose an option from below:");
             System.out.println("1. Get Movie By ID or Title");
             System.out.println("2. Get Top 10 rated Movies");
@@ -56,7 +56,7 @@ public class Main {
                 case 5:
                     System.out.println("\nEnter a year to get movies in that year");
                     String year = sc.nextLine();
-                    service.getMoviesByReleaseYear(Integer.parseInt(year));
+                    service.getMoviesByReleaseYear(year);
                     break;
                 case 6:
                     System.out.println("\nEnter a range in format (YYYY - YYYY) to get movies in that range");
@@ -68,55 +68,46 @@ public class Main {
                     String title = sc.nextLine();
 
                     System.out.println("Enter release year:");
-                    int releaseYear = sc.nextInt();
-                    sc.nextLine();
+                    String releaseYear = sc.nextLine();
 
                     System.out.println("Enter genre:");
                     String movieGenre = sc.nextLine();
 
                     System.out.println("Enter rating:");
-                    double rating = sc.nextDouble();
-                    sc.nextLine();
+                    String rating = sc.nextLine();
 
                     System.out.println("Enter duration (in minutes):");
-                    int duration = sc.nextInt();
-                    sc.nextLine();
+                    String duration = sc.nextLine();
 
                     System.out.println("Enter director ID:");
-                    int directorId = sc.nextInt();
-                    sc.nextLine();
+                    String directorId = sc.nextLine();
 
                     System.out.println("Enter actor IDs separated by comma (e.g. 12,45,78):");
                     String actorInput = sc.nextLine();
 
-                    List<Integer> actorIds = new ArrayList<>();
-                    for (String id : actorInput.split(",")) {
-                        actorIds.add(Integer.parseInt(id.trim()));
-                    }
-
-                    service.addNewMovie(title, releaseYear, movieGenre, rating, duration, directorId, actorIds);
+                    service.addNewMovie(
+                            title,
+                            releaseYear,
+                            movieGenre,
+                            rating,
+                            duration,
+                            directorId,
+                            actorInput
+                    );
                     break;
                 case 8:
-                    System.out.println("Enter movie ID to change rating");
-                    int movieId = sc.nextInt();
-                    sc.nextLine();
+                    System.out.println("\nEnter movie ID:");
+                    String movieId = sc.nextLine();
 
-                    System.out.println("Enter the new rating(1.00-10.00)");
-                    double newRating = sc.nextDouble();
-                    sc.nextLine();
+                    System.out.println("Enter new rating:");
+                    String newRating = sc.nextLine();
 
-                    if (newRating < 0 || newRating > 10) {
-                        System.out.println("Invalid rating...");
-                        break;
-                    }
                     service.updateMovieRating(movieId, newRating);
                     break;
                 case 9:
-                    System.out.println("Enter movie id to delete");
-                    int id2 = sc.nextInt();
-                    sc.nextLine();
-
-                    service.deleteAMovie(id2);
+                    System.out.println("\nEnter movie ID to delete:");
+                    String movieId2 = sc.nextLine();
+                    service.deleteAMovie(movieId2);
                     break;
                 case 10:
                     service.sortMoviesByYearAndDisplay15();
@@ -131,9 +122,12 @@ public class Main {
                     service.getYoungestActorAndMovies();
                     break;
                 case 14:
-                    isTrue = false;
+                    isRunning = false;
                     System.out.println("Exiting program...");
                     break;
+
+                default:
+                    System.out.println("Invalid option. Try again.");
 
             }
         }
