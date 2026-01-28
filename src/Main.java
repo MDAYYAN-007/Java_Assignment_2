@@ -24,7 +24,8 @@ public class Main {
             System.out.println("7. Enter Movie Into The Dataset");
             System.out.println("8. Update Rating Of A Movie");
             System.out.println("9. Delete A Movie By ID");
-            System.out.println("10. Exit Program");
+            System.out.println("10. Sort Movies By Year and Display 15");
+            System.out.println("11. Exit Program");
             System.out.println("Enter what you want to do: ");
 
             int input = sc.nextInt();
@@ -115,6 +116,9 @@ public class Main {
                     service.deleteAMovie(id2);
                     break;
                 case 10:
+                    service.sortMoviesByYearAndDisplay15();
+                    break;
+                case 11:
                     isTrue = false;
                     System.out.println("Exiting program...");
                     break;

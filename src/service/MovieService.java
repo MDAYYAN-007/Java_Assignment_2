@@ -271,12 +271,30 @@ public class MovieService {
         }
     }
 
-    public void deleteAMovie(int id){
-        if(movies.containsKey(id)) {
+    public void deleteAMovie(int id) {
+        if (movies.containsKey(id)) {
             movies.remove(id);
             System.out.println("Movie deleted successfully!!");
-        }else{
+        } else {
             System.out.println("Movie not found for the given id!!");
+        }
+    }
+
+    public void sortMoviesByYearAndDisplay15() {
+        ArrayList<Movie> movieArrayList = new ArrayList<>(movies.values());
+
+        movieArrayList.sort((m1, m2) -> Integer.compare(m1.getReleaseYear(), m2.getReleaseYear()));
+
+        int limit = 15 > movies.size() ? movies.size() : 15;
+
+        for (int i = 0; i < limit; i++) {
+            Movie movie = movieArrayList.get(i);
+            System.out.println("\nMovie " + (i + 1));
+            System.out.println("Title: " + movie.getTitle());
+            System.out.println("Release Year: " + movie.getReleaseYear());
+            System.out.println("Genre: " + movie.getGenre());
+            System.out.println("Rating: " + movie.getRating());
+            System.out.println("Duration: " + movie.getDuration());
         }
     }
 }
