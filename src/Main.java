@@ -122,6 +122,9 @@ public class Main {
                     service.getDirectorsWithMostMovies();
                     break;
                 case 12:
+                    service.getTopActorByMostMovies();
+                    break;
+                case 13:
                     isTrue = false;
                     System.out.println("Exiting program...");
                     break;

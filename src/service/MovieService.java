@@ -324,7 +324,32 @@ public class MovieService {
             System.out.println("Nationality: " + currentDirector.getNationality());
             System.out.println("Date Of Birth: " + currentDirector.getDateOfBirth());
             System.out.println("Number Of Movies: " + listOfDirectors.get(i).getValue());
+        }
+    }
 
+    public void getTopActorByMostMovies() {
+        Map<Integer, Integer> actorsMap = new HashMap<>();
+        for (Movie movie : movies.values()) {
+            for (int id : movie.getActorIds()) {
+                actorsMap.compute(id, (k, v) -> (v == null) ? 1 : v + 1);
+            }
+        }
+
+        ArrayList<Map.Entry<Integer, Integer>> actorsList = new ArrayList<>(actorsMap.entrySet());
+
+        actorsList.sort((a1, a2) -> Integer.compare(a2.getValue(), a1.getValue()));
+
+        int maxMovies = actorsList.getFirst().getValue();
+        int i = 0;
+
+        System.out.println("\nActor(s) with highest number movies(" + maxMovies + "):");
+        while (maxMovies == actorsList.get(i).getValue()) {
+            Actor currentActor = actors.get(actorsList.get(i).getKey());
+            System.out.println("\nActor ID: "+currentActor.getActorId());
+            System.out.println("Name: " + currentActor.getName());
+            System.out.println("Nationality: " + currentActor.getNationality());
+            System.out.println("Date Of Birth: " + currentActor.getDateOfBirth());
+            i++;
         }
     }
 }
