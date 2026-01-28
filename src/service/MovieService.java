@@ -222,12 +222,12 @@ public class MovieService {
         }
     }
 
-    public void getMoviesByReleaseYearRange(String range){
-        String[] years = range.trim().split("-",2);
+    public void getMoviesByReleaseYearRange(String range) {
+        String[] years = range.trim().split("-", 2);
         int start = Integer.parseInt(years[0].trim());
         int end = Integer.parseInt((years)[1].trim());
 
-        if(start>end){
+        if (start > end) {
             int temp = start;
             start = end;
             end = temp;
@@ -249,9 +249,25 @@ public class MovieService {
         }
     }
 
-    public void addNewMovie(String title, int releaseYear,String genre,double rating, int duration, int directorId, List<Integer> actorIds){
+    public void addNewMovie(String title, int releaseYear, String genre, double rating, int duration, int directorId, List<Integer> actorIds) {
         int id = movies.size();
-        movies.put(id,new Movie(id,title,releaseYear,genre,rating,duration,directorId,actorIds));
-        System.out.println("\nMovie Added Successfully with id "+id+"!!");
+        movies.put(id, new Movie(id, title, releaseYear, genre, rating, duration, directorId, actorIds));
+        System.out.println("\nMovie Added Successfully with id " + id + "!!");
+    }
+
+    public void updateMovieRating(int id, double rating) {
+        boolean movieFound = false;
+
+        for (Movie movie : movies.values()) {
+            if (id == movie.getMovieId()) {
+                movieFound = true;
+                movie.updaterating(rating);
+                System.out.println("Rating of " + movie.getTitle() + " with id " + movie.getMovieId() + " is updated!!");
+            }
+        }
+
+        if (!movieFound) {
+            System.out.println("Movie not found for the given id!!");
+        }
     }
 }

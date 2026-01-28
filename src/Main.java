@@ -22,7 +22,8 @@ public class Main {
             System.out.println("5. Get movies By Release Year");
             System.out.println("6. Get Movies By Year Range");
             System.out.println("7. Enter Movie Into The Dataset");
-            System.out.println("8. Exit Program");
+            System.out.println("8. Update Rating Of A Movie");
+            System.out.println("9. Exit Program");
             System.out.println("Enter what you want to do: ");
 
             int input = sc.nextInt();
@@ -90,8 +91,22 @@ public class Main {
 
                     service.addNewMovie(title, releaseYear, genre, rating, duration, directorId, actorIds);
                     break;
-
                 case 8:
+                    System.out.println("Enter movie ID to change rating");
+                    int id = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.println("Enter the new rating(1.00-10.00)");
+                    double newRating = sc.nextDouble();
+                    sc.nextLine();
+
+                    if (newRating < 0 || newRating > 10) {
+                        System.out.println("Invalid rating...");
+                        break;
+                    }
+                    service.updateMovieRating(id, newRating);
+                    break;
+                case 9:
                     isTrue = false;
                     System.out.println("Exiting program...");
                     break;
