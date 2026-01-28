@@ -248,4 +248,10 @@ public class MovieService {
             }
         }
     }
+
+    public void addNewMovie(String title, int releaseYear,String genre,double rating, int duration, int directorId, List<Integer> actorIds){
+        int id = movies.size();
+        movies.put(id,new Movie(id,title,releaseYear,genre,rating,duration,directorId,actorIds));
+        System.out.println("\nMovie Added Successfully with id "+id+"!!");
+    }
 }

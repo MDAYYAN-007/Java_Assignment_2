@@ -1,6 +1,6 @@
 import service.MovieService;
 
-import java.util.Scanner;
+import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -21,7 +21,8 @@ public class Main {
             System.out.println("4. Get Movies By Director Name");
             System.out.println("5. Get movies By Release Year");
             System.out.println("6. Get Movies By Year Range");
-            System.out.println("7. Exit Program");
+            System.out.println("7. Enter Movie Into The Dataset");
+            System.out.println("8. Exit Program");
             System.out.println("Enter what you want to do: ");
 
             int input = sc.nextInt();
@@ -38,7 +39,7 @@ public class Main {
                     break;
                 case 3:
                     System.out.println("\nEnter genre to get movies");
-                    String inp2= sc.nextLine();
+                    String inp2 = sc.nextLine();
                     service.getMoviesByGenre(inp2);
                     break;
                 case 4:
@@ -57,7 +58,44 @@ public class Main {
                     service.getMoviesByReleaseYearRange(inp5);
                     break;
                 case 7:
+                    System.out.println("\nEnter movie title:");
+                    String title = sc.nextLine();
+
+                    System.out.println("Enter release year:");
+                    int releaseYear = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.println("Enter genre:");
+                    String genre = sc.nextLine();
+
+                    System.out.println("Enter rating:");
+                    double rating = sc.nextDouble();
+                    sc.nextLine();
+
+                    System.out.println("Enter duration (in minutes):");
+                    int duration = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.println("Enter director ID:");
+                    int directorId = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.println("Enter actor IDs separated by comma (e.g. 12,45,78):");
+                    String actorInput = sc.nextLine();
+
+                    List<Integer> actorIds = new ArrayList<>();
+                    for (String id : actorInput.split(",")) {
+                        actorIds.add(Integer.parseInt(id.trim()));
+                    }
+
+                    service.addNewMovie(title, releaseYear, genre, rating, duration, directorId, actorIds);
+                    break;
+
+                case 8:
                     isTrue = false;
+                    System.out.println("Exiting program...");
+                    break;
+
             }
         }
     }
