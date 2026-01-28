@@ -23,7 +23,8 @@ public class Main {
             System.out.println("6. Get Movies By Year Range");
             System.out.println("7. Enter Movie Into The Dataset");
             System.out.println("8. Update Rating Of A Movie");
-            System.out.println("9. Exit Program");
+            System.out.println("9. Delete A Movie By ID");
+            System.out.println("10. Exit Program");
             System.out.println("Enter what you want to do: ");
 
             int input = sc.nextInt();
@@ -40,23 +41,23 @@ public class Main {
                     break;
                 case 3:
                     System.out.println("\nEnter genre to get movies");
-                    String inp2 = sc.nextLine();
-                    service.getMoviesByGenre(inp2);
+                    String genre = sc.nextLine();
+                    service.getMoviesByGenre(genre);
                     break;
                 case 4:
                     System.out.println("\nEnter director name to get movies");
-                    String inp3 = sc.nextLine();
-                    service.getMoviesByDirectorName(inp3);
+                    String dirName = sc.nextLine();
+                    service.getMoviesByDirectorName(dirName);
                     break;
                 case 5:
                     System.out.println("\nEnter a year to get movies in that year");
-                    String inp4 = sc.nextLine();
-                    service.getMoviesByReleaseYear(Integer.parseInt(inp4));
+                    String year = sc.nextLine();
+                    service.getMoviesByReleaseYear(Integer.parseInt(year));
                     break;
                 case 6:
                     System.out.println("\nEnter a range in format (YYYY - YYYY) to get movies in that range");
-                    String inp5 = sc.nextLine();
-                    service.getMoviesByReleaseYearRange(inp5);
+                    String yearRange = sc.nextLine();
+                    service.getMoviesByReleaseYearRange(yearRange);
                     break;
                 case 7:
                     System.out.println("\nEnter movie title:");
@@ -67,7 +68,7 @@ public class Main {
                     sc.nextLine();
 
                     System.out.println("Enter genre:");
-                    String genre = sc.nextLine();
+                    String movieGenre = sc.nextLine();
 
                     System.out.println("Enter rating:");
                     double rating = sc.nextDouble();
@@ -89,11 +90,11 @@ public class Main {
                         actorIds.add(Integer.parseInt(id.trim()));
                     }
 
-                    service.addNewMovie(title, releaseYear, genre, rating, duration, directorId, actorIds);
+                    service.addNewMovie(title, releaseYear, movieGenre, rating, duration, directorId, actorIds);
                     break;
                 case 8:
                     System.out.println("Enter movie ID to change rating");
-                    int id = sc.nextInt();
+                    int movieId = sc.nextInt();
                     sc.nextLine();
 
                     System.out.println("Enter the new rating(1.00-10.00)");
@@ -104,9 +105,16 @@ public class Main {
                         System.out.println("Invalid rating...");
                         break;
                     }
-                    service.updateMovieRating(id, newRating);
+                    service.updateMovieRating(movieId, newRating);
                     break;
                 case 9:
+                    System.out.println("Enter movie id to delete");
+                    int id2 = sc.nextInt();
+                    sc.nextLine();
+
+                    service.deleteAMovie(id2);
+                    break;
+                case 10:
                     isTrue = false;
                     System.out.println("Exiting program...");
                     break;

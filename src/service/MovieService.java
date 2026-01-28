@@ -267,6 +267,15 @@ public class MovieService {
         }
 
         if (!movieFound) {
+            System.out.println("\nMovie not found for the given id!!");
+        }
+    }
+
+    public void deleteAMovie(int id){
+        if(movies.containsKey(id)) {
+            movies.remove(id);
+            System.out.println("Movie deleted successfully!!");
+        }else{
             System.out.println("Movie not found for the given id!!");
         }
     }
