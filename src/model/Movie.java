@@ -36,4 +36,8 @@ public class Movie {
     public int getDuration() { return duration; }
     public int getDirectorId() { return directorId; }
     public List<Integer> getActorIds() { return actorIds; }
+
+    public void updaterating(double newRating){
+        this.rating = newRating;
+    }
 }
